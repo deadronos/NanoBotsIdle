@@ -57,6 +57,52 @@ describe("pickTargetKey", () => {
     expect(reserved.size).toBe(0);
   });
 
+  it("targets and reserves submerged keys for underwater drones", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0);
+
+    const reserved = new Set<number>();
+    const world = {
+      isStarterFoundation: () => false,
+      coordsFromKey: () => ({ x: 0, y: -1, z: 0 }),
+    } as never;
+
+    const key = pickTargetKey({
+      world,
+      frontierKeys: [1],
+      minedKeys: new Set(),
+      reservedKeys: reserved,
+      waterLevel: 0,
+      targetDomain: "below-water",
+      maxAttempts: 3,
+    });
+
+    expect(key).toBe(1);
+    expect(reserved.has(1)).toBe(true);
+  });
+
+  it("does not assign dry targets to underwater drones", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0);
+
+    const reserved = new Set<number>();
+    const world = {
+      isStarterFoundation: () => false,
+      coordsFromKey: () => ({ x: 0, y: 0, z: 0 }),
+    } as never;
+
+    const key = pickTargetKey({
+      world,
+      frontierKeys: [1],
+      minedKeys: new Set(),
+      reservedKeys: reserved,
+      waterLevel: 0,
+      targetDomain: "below-water",
+      maxAttempts: 3,
+    });
+
+    expect(key).toBeNull();
+    expect(reserved.size).toBe(0);
+  });
+
   it("reserves and returns a valid key at/above waterline", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
 

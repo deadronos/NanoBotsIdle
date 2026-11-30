@@ -10,6 +10,7 @@ const resetStore = () => {
     prestigeLevel: 1,
     droneCount: 3,
     haulerCount: 0,
+    underwaterDroneCount: 0,
     miningSpeedLevel: 1,
     moveSpeedLevel: 1,
     laserPowerLevel: 1,
@@ -35,6 +36,7 @@ describe("useGameStore", () => {
     expect(state.prestigeLevel).toBe(1);
     expect(state.droneCount).toBe(3);
     expect(state.haulerCount).toBe(0);
+    expect(state.underwaterDroneCount).toBe(0);
     expect(state.minedBlocks).toBe(0);
     expect(typeof state.addCredits).toBe("function");
   });
@@ -104,6 +106,18 @@ describe("useGameStore", () => {
       const newState = useGameStore.getState();
       expect(newState.credits).toBe(0);
       expect(newState.haulerCount).toBe(1);
+    });
+
+    it("should buy an underwater drone upgrade", () => {
+      const state = useGameStore.getState();
+      const cost = state.getUpgradeCost("underwater");
+      state.addCredits(cost);
+
+      state.buyUpgrade("underwater");
+
+      const newState = useGameStore.getState();
+      expect(newState.credits).toBe(0);
+      expect(newState.underwaterDroneCount).toBe(1);
     });
 
     it("should buy mining speed upgrade", () => {

@@ -8,6 +8,7 @@ export const pickTargetKey = (options: {
   minedKeys: Set<VoxelKey>;
   reservedKeys: Set<VoxelKey>;
   waterLevel: number;
+  targetDomain?: "above-water" | "below-water";
   maxAttempts: number;
   exhaustSearch?: boolean;
   landing?: LandingProfile;
@@ -32,7 +33,13 @@ export const pickTargetKey = (options: {
       : Math.floor(Math.random() * frontierKeys.length);
     const key = frontierKeys[idx];
     const { x, y, z } = world.coordsFromKey(key);
-    if (y < waterline || world.isStarterFoundation(x, z)) {
+    const isBelowWater = y < waterline;
+    const targetDomain = options.targetDomain ?? "above-water";
+    if (
+      (targetDomain === "above-water" && isBelowWater) ||
+      (targetDomain === "below-water" && !isBelowWater) ||
+      world.isStarterFoundation(x, z)
+    ) {
       attempts += 1;
       continue;
     }

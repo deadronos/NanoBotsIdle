@@ -69,6 +69,7 @@ export type UiSnapshot = {
   prestigeLevel: number;
   droneCount: number;
   haulerCount: number;
+  underwaterDroneCount?: number;
   miningSpeedLevel: number;
   moveSpeedLevel: number;
   laserPowerLevel: number;

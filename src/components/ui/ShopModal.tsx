@@ -53,6 +53,15 @@ export const ShopModal: React.FC<ShopModalProps> = ({ onClose }) => {
           desc="Transports resources from miners to base, improving efficiency."
         />
         <UpgradeCard
+          title={UPGRADE_NAMES.underwater}
+          level={snapshot.underwaterDroneCount ?? 0}
+          cost={nextCosts.underwater ?? 0}
+          onClick={() => bridge.enqueue({ t: "BUY_UPGRADE", id: "underwater", n: 1 })}
+          canAfford={snapshot.credits >= (nextCosts.underwater ?? Number.POSITIVE_INFINITY)}
+          isMaxLevel={(snapshot.underwaterDroneCount ?? 0) >= maxLevels.underwater}
+          desc="Mines submerged frontier blocks below the waterline."
+        />
+        <UpgradeCard
           title={UPGRADE_NAMES.speed}
           level={snapshot.miningSpeedLevel}
           cost={nextCosts.speed ?? 0}

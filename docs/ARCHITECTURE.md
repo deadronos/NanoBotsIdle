@@ -168,7 +168,8 @@ Zustand is a read model for UI, not the simulation:
 - Drone count is soft-capped by upgrade cost curves (piecewise knee after a
   threshold; configurable).
 - World generation must guarantee a minimum number of above-water mineable
-  blocks to avoid prestige soft locks (starter drones are above-water only).
+  blocks to avoid prestige soft locks. Starter drones are above-water only;
+  separately purchased underwater drones reserve submerged frontier instead.
 
 See `docs/ARCHITECTURE/GAME001-progression-loop.md`.
 

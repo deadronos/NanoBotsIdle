@@ -5,6 +5,7 @@
  * providing clear error messages for debugging and user feedback.
  */
 
+import { getConfig } from "../../config";
 import type { GameState } from "../../store";
 import type { SaveData, ValidationResult } from "./types";
 import { CURRENT_SAVE_VERSION } from "./types";
@@ -62,6 +63,7 @@ const KNOWN_GAME_STATE_FIELDS = new Set<string>([
   "prestigeLevel",
   "droneCount",
   "haulerCount",
+  "underwaterDroneCount",
   "miningSpeedLevel",
   "moveSpeedLevel",
   "laserPowerLevel",
@@ -85,6 +87,7 @@ export function validateGameState(data: Partial<GameState>): ValidationResult {
     "credits",
     "prestigeLevel",
     "droneCount",
+    "underwaterDroneCount",
     "miningSpeedLevel",
     "moveSpeedLevel",
     "laserPowerLevel",
@@ -141,6 +144,8 @@ export function validateGameState(data: Partial<GameState>): ValidationResult {
  * @returns Sanitized game state
  */
 export function sanitizeGameState(data: Partial<GameState>): Partial<GameState> {
+  const { maxLevels } = getConfig().economy;
+
   // Only keep known fields
   const sanitized: Partial<GameState> = {
     credits: Math.max(0, data.credits ?? 0),
@@ -150,6 +155,10 @@ export function sanitizeGameState(data: Partial<GameState>): Partial<GameState> 
         data.landingProfile
       : undefined,
     droneCount: Math.max(1, data.droneCount ?? 3),
+    underwaterDroneCount: Math.min(
+      maxLevels.underwater,
+      Math.max(0, Math.floor(data.underwaterDroneCount ?? 0)),
+    ),
     miningSpeedLevel: Math.max(1, data.miningSpeedLevel ?? 1),
     moveSpeedLevel: Math.max(1, data.moveSpeedLevel ?? 1),
     laserPowerLevel: Math.max(1, data.laserPowerLevel ?? 1),
@@ -162,7 +171,6 @@ export function sanitizeGameState(data: Partial<GameState>): Partial<GameState> 
     sanitized.outposts = data.outposts;
   }
 
-  // Include haulerCount if present
   if (data.haulerCount !== undefined) {
     sanitized.haulerCount = Math.max(0, data.haulerCount);
   }

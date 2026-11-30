@@ -8,6 +8,7 @@ const baseUi: PersistableUi = {
   prestigeLevel: 1,
   droneCount: 3,
   haulerCount: 0,
+  underwaterDroneCount: 0,
   miningSpeedLevel: 1,
   moveSpeedLevel: 1,
   laserPowerLevel: 1,
@@ -17,6 +18,7 @@ const baseUi: PersistableUi = {
 
 const basePrev: PersistableGameFields = {
   ...baseUi,
+  underwaterDroneCount: 0,
   outposts: [],
 };
 
@@ -107,5 +109,12 @@ describe("buildPersistedPatch", () => {
       moveSpeedLevel: 3,
       laserPowerLevel: 2,
     });
+  });
+
+  it("persists underwater drone purchases", () => {
+    const next: PersistableUi = { ...baseUi, underwaterDroneCount: 2 };
+    const patch = buildPersistedPatch(basePrev, next, []);
+
+    expect(patch).toEqual({ underwaterDroneCount: 2 });
   });
 });

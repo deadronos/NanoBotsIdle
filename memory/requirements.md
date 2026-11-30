@@ -26,3 +26,21 @@
 2. Outpost placement shows projected return routes and travel distance before purchase. The build menu reports current dock occupancy and queues.
 3. Prestige offers a short-route landing and a higher-yield landing with longer automatic routes. The selected profile survives save and reload.
 4. Mining, hauling and unloading have distinct visual feedback. A repeatable busy-colony profile measures the game with 50 drones, multiple outposts and new chunk requests.
+
+## Gameplay expansions
+
+1. WHEN an underwater drone seeks work, THE SYSTEM SHALL assign only submerged
+   frontier targets while starter miners remain restricted to targets at or
+   above the waterline. [Acceptance: targeting and role integration tests cover
+   both domains.]
+2. WHEN the player purchases an underwater drone, THE SYSTEM SHALL deduct the
+   config-driven cost, spawn the distinct worker role, display it in the shop,
+   and persist its count. [Acceptance: economy, engine, ShopModal, frame
+   persistence, and save tests.]
+3. WHEN a v1 or v2 save omits the underwater drone count, THE SYSTEM SHALL
+   default it to zero without a destructive migration. [Acceptance: save
+   validation and roundtrip tests accept legacy data.]
+4. WHEN future storage, ore, or refinery state is persisted, THE SYSTEM SHALL
+   use bounded typed inventories and sequential migrations. [Acceptance:
+   DESIGN015 defines capacity, material, recipe, protocol, and migration
+   tests.]

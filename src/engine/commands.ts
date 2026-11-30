@@ -34,7 +34,12 @@ export const ensureSeedWithMinAboveWater = (ctx: EngineContext, prestigeLevel: n
 };
 
 const isUpgradeType = (id: string): id is UpgradeType =>
-  id === "drone" || id === "hauler" || id === "speed" || id === "move" || id === "laser";
+  id === "drone" ||
+  id === "hauler" ||
+  id === "underwater" ||
+  id === "speed" ||
+  id === "move" ||
+  id === "laser";
 
 export const handleCommand = (ctx: EngineContext, cmd: Cmd) => {
   switch (cmd.t) {
@@ -59,10 +64,9 @@ export const handleCommand = (ctx: EngineContext, cmd: Cmd) => {
         resetKeyIndex(
           index,
           ctx.frontier.keys.filter((key) => {
-            const { x, y, z } = world.coordsFromKey(key);
+            const { x, z } = world.coordsFromKey(key);
             return (
               inMiningZone(zone, x, z) &&
-              y >= Math.floor(ctx.cfg.terrain.waterLevel) &&
               !world.isStarterFoundation(x, z)
             );
           }),
@@ -76,7 +80,7 @@ export const handleCommand = (ctx: EngineContext, cmd: Cmd) => {
         });
       }
       for (const drone of ctx.drones) {
-        if (drone.role !== "MINER" || (drone.state !== "MOVING" && drone.state !== "MINING"))
+        if (drone.role === "HAULER" || (drone.state !== "MOVING" && drone.state !== "MINING"))
           continue;
         if (zone && inMiningZone(zone, drone.targetX, drone.targetZ)) continue;
         if (typeof drone.targetKey === "number") ctx.reservedKeys.delete(drone.targetKey);

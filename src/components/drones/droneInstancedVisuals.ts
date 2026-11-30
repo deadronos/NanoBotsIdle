@@ -29,6 +29,7 @@ const getFlightHistory = (mesh: InstancedMesh, capacity: number) => {
 
 const _colorMiner = new Color(0x66ccff);
 const _colorHauler = new Color(0xffaa00);
+const _colorUnderwater = new Color(0x00d5c5);
 const _colorCargo = new Color(0xfad577);
 const _colorQueuing = new Color(0xff6600);
 const _colorMining = new Color(0xff4444);
@@ -206,15 +207,16 @@ export const updateDroneInstancedVisuals = (
     if (hasBodyColors) {
       const role = roles?.[i] ?? 0;
       const colorCode =
-        droneState === DRONE_STATE_ID.QUEUING ? 3
-        : payloadRatio > 0 ? 2
+        droneState === DRONE_STATE_ID.QUEUING ? 4
+        : payloadRatio > 0 ? 3
         : role;
       if (roleCache[i] !== colorCode) {
         roleCache[i] = colorCode;
         const color =
-          colorCode === 3 ? _colorQueuing
-          : colorCode === 2 ? _colorCargo
+          colorCode === 4 ? _colorQueuing
+          : colorCode === 3 ? _colorCargo
           : role === 1 ? _colorHauler
+          : role === 2 ? _colorUnderwater
           : _colorMiner;
         bodyMesh.setColorAt(i, color);
         bodyColorsDirty = true;

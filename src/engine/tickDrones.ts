@@ -45,10 +45,10 @@ export const tickDrones = (options: {
 
   let deposited = 0;
   for (const drone of drones) {
-    if (drone.role === "MINER") {
-      deposited += handleMinerState(drone, context) ?? 0;
-    } else if (drone.role === "HAULER") {
+    if (drone.role === "HAULER") {
       deposited += handleHaulerState(drone, context) ?? 0;
+    } else {
+      deposited += handleMinerState(drone, context) ?? 0;
     }
   }
 

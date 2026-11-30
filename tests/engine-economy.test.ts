@@ -34,6 +34,7 @@ const makeContext = () => {
     prestigeLevel: 1,
     droneCount: 1,
     haulerCount: 1,
+    underwaterDroneCount: 0,
     miningSpeedLevel: 1,
     moveSpeedLevel: 1,
     laserPowerLevel: 1,
@@ -95,6 +96,17 @@ describe("engine economy HUD", () => {
     expect(afterPurchase.miningSpeedLevel).toBe(2);
     expect(afterPurchase.creditsPerMinute).toBe(12.5);
     expect(tick(0.5).ui.creditsPerMinute).toBe(0);
+  });
+
+  it("spawns purchased underwater drones in the worker fleet", () => {
+    const { context, tick } = makeContext();
+    context.uiSnapshot.credits = getConfig().economy.baseCosts.underwater;
+
+    handleCommand(context, { t: "BUY_UPGRADE", id: "underwater", n: 1 });
+    const frame = tick(0.1);
+
+    expect(frame.ui.underwaterDroneCount).toBe(1);
+    expect(context.drones.filter((drone) => drone.role === "UNDERWATER")).toHaveLength(1);
   });
 
   it("clears income history and respawns the fleet without old-world cargo on prestige", () => {

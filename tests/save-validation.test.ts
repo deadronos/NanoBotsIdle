@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { getConfig } from "../src/config";
 import type { GameState } from "../src/store";
 import {
   sanitizeGameState,
@@ -168,11 +169,26 @@ describe("Save Validation", () => {
       expect(result.credits).toBe(0);
       expect(result.prestigeLevel).toBe(1);
       expect(result.droneCount).toBe(3);
+      expect(result.underwaterDroneCount).toBe(0);
       expect(result.miningSpeedLevel).toBe(1);
       expect(result.moveSpeedLevel).toBe(1);
       expect(result.laserPowerLevel).toBe(1);
       expect(result.minedBlocks).toBe(0);
       expect(result.totalBlocks).toBe(0);
+    });
+
+    it("preserves underwater drone counts from current saves", () => {
+      const result = sanitizeGameState({ underwaterDroneCount: 2 });
+
+      expect(result.underwaterDroneCount).toBe(2);
+      expect(validateGameState({ underwaterDroneCount: 2 }).valid).toBe(true);
+    });
+
+    it("clamps imported underwater drones to the configured fleet cap", () => {
+      const max = getConfig().economy.maxLevels.underwater;
+      const result = sanitizeGameState({ underwaterDroneCount: max * 1_000 });
+
+      expect(result.underwaterDroneCount).toBe(max);
     });
 
     it("should preserve valid values", () => {

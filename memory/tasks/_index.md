@@ -12,6 +12,7 @@
 
 ## Completed
 
+- [TASK026] Gameplay expansions: underwater drones and production systems — Added the underwater drone proof of concept and staged expansion design (Completed)
 - [TASK019] Dependency upgrade to latest stable packages (2026-06-23) — Refresh React/Vite/ESLint/Tailwind/Three/Playwright patch trail and open PR (Completed, merged via PR #211)
 - [TASK018] Dependency upgrade to latest stable packages — Update repo dependencies, fix fallout, and prepare a PR (Completed, merged via PR #210)
 - [TASK017] Persistence reset safety and prestige docs — Prevent stale debounced save writes after reset and align docs with current prestige defaults (Completed)

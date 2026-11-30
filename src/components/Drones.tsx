@@ -25,6 +25,7 @@ export const Drones: React.FC = () => {
   const cfg = getConfig();
   const droneCount = useUiStore((state) => state.snapshot.droneCount);
   const haulerCount = useUiStore((state) => state.snapshot.haulerCount);
+  const underwaterCount = useUiStore((state) => state.snapshot.underwaterDroneCount ?? 0);
   const bridge = getSimBridge();
 
   const [droneGeo, setDroneGeo] = useState<BufferGeometry | null>(null);
@@ -97,7 +98,7 @@ export const Drones: React.FC = () => {
     const states = statesRef.current;
     if (!positions || !targets || !states) return;
 
-    const totalDrones = droneCount + haulerCount;
+    const totalDrones = droneCount + haulerCount + underwaterCount;
     const available = Math.floor(positions.length / 3);
     const desired = Math.min(totalDrones, available, MAX_DRONES);
 

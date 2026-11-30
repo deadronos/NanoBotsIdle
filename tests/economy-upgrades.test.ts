@@ -17,6 +17,7 @@ const createSnapshot = (): UiSnapshot => ({
   prestigeLevel: 1,
   droneCount: 3,
   haulerCount: 0,
+  underwaterDroneCount: 0,
   miningSpeedLevel: 1,
   moveSpeedLevel: 1,
   laserPowerLevel: 1,
@@ -51,6 +52,14 @@ describe("economy/upgrades", () => {
       // 1 hauler: 500 * 1.5^1 = 750
       snapshot.haulerCount = 1;
       expect(getUpgradeCost("hauler", snapshot, config)).toBe(750);
+    });
+
+    it("should calculate underwater drone cost correctly", () => {
+      const snapshot = createSnapshot();
+      expect(getUpgradeCost("underwater", snapshot, config)).toBe(750);
+
+      snapshot.underwaterDroneCount = 1;
+      expect(getUpgradeCost("underwater", snapshot, config)).toBe(1125);
     });
 
     it("should calculate speed cost correctly", () => {
@@ -131,6 +140,16 @@ describe("economy/upgrades", () => {
       expect(snapshot.haulerCount).toBe(1);
     });
 
+    it("should buy underwater drone upgrade", () => {
+      const snapshot = createSnapshot();
+      const cost = getUpgradeCost("underwater", snapshot, config);
+      snapshot.credits = cost;
+
+      expect(tryBuyUpgrade("underwater", snapshot, config)).toBe(true);
+      expect(snapshot.credits).toBe(0);
+      expect(snapshot.underwaterDroneCount).toBe(1);
+    });
+
     it("should buy speed upgrade", () => {
       const snapshot = createSnapshot();
       const cost = getUpgradeCost("speed", snapshot, config);
@@ -169,6 +188,7 @@ describe("economy/upgrades", () => {
 
       expect(costs).toHaveProperty("drone");
       expect(costs).toHaveProperty("hauler");
+      expect(costs).toHaveProperty("underwater");
       expect(costs).toHaveProperty("speed");
       expect(costs).toHaveProperty("move");
       expect(costs).toHaveProperty("laser");

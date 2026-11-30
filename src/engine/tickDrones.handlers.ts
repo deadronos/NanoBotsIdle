@@ -64,6 +64,7 @@ export const handleMinerState = (drone: Drone, context: TickDronesContext) => {
         minedKeys,
         reservedKeys,
         waterLevel: cfg.terrain.waterLevel,
+        targetDomain: drone.role === "UNDERWATER" ? "below-water" : "above-water",
         maxAttempts: maxTargetAttempts,
       });
       if (targetKey !== null) {
@@ -111,7 +112,6 @@ export const handleMinerState = (drone: Drone, context: TickDronesContext) => {
               zoneFrontier &&
               uiSnapshot.miningZone &&
               inMiningZone(uiSnapshot.miningZone, pos.x, pos.z) &&
-              pos.y >= Math.floor(cfg.terrain.waterLevel) &&
               !world.isStarterFoundation(pos.x, pos.z)
             ) {
               addKey(zoneFrontier, k);
@@ -224,7 +224,7 @@ export const handleHaulerState = (drone: Drone, context: TickDronesContext) => {
       let bestScore = -Infinity;
 
       for (const other of drones) {
-        if (other.role !== "MINER" || other.payload <= 0 || other.state === "DEPOSITING") {
+        if (other.role === "HAULER" || other.payload <= 0 || other.state === "DEPOSITING") {
           continue;
         }
 
