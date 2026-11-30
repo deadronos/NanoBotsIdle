@@ -30,13 +30,14 @@ export type PersistableUi = Pick<
   | "landingProfile"
   | "droneCount"
   | "haulerCount"
-  | "underwaterDroneCount"
   | "miningSpeedLevel"
   | "moveSpeedLevel"
   | "laserPowerLevel"
   | "minedBlocks"
   | "totalBlocks"
->;
+> & {
+  underwaterDroneCount?: number;
+};
 
 /**
  * Shallow-compare two outpost lists. The sim worker emits a fresh array each
@@ -76,7 +77,10 @@ export const buildPersistedPatch = (
   if (prev.landingProfile !== ui.landingProfile) patch.landingProfile = ui.landingProfile;
   if (prev.droneCount !== ui.droneCount) patch.droneCount = ui.droneCount;
   if (prev.haulerCount !== ui.haulerCount) patch.haulerCount = ui.haulerCount;
-  if (prev.underwaterDroneCount !== ui.underwaterDroneCount) {
+  if (
+    ui.underwaterDroneCount !== undefined &&
+    prev.underwaterDroneCount !== ui.underwaterDroneCount
+  ) {
     patch.underwaterDroneCount = ui.underwaterDroneCount;
   }
   if (prev.miningSpeedLevel !== ui.miningSpeedLevel) patch.miningSpeedLevel = ui.miningSpeedLevel;

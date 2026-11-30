@@ -38,7 +38,10 @@ describe("ShopModal underwater drone entry", () => {
     root = createRoot(container);
     act(() => root?.render(<ShopModal onClose={vi.fn()} />));
 
-    expect(container.textContent).toContain("Underwater Drone");
+    const hasUnderwaterHeading = Array.from(container.querySelectorAll("h3")).some(
+      (heading) => heading.textContent === "Underwater Drone",
+    );
+    expect(hasUnderwaterHeading).toBe(true);
     const button = Array.from(container.querySelectorAll("button")).find(
       (candidate) => candidate.textContent === "Buy $750",
     );

@@ -46,19 +46,31 @@ export const syncDroneCount = (
   cfg: Config,
   home?: { x: number; y: number; z: number },
 ) => {
+  const targetMinerCount = Math.min(
+    cfg.economy.maxLevels.drone,
+    Math.max(0, Math.floor(minerCount)),
+  );
+  const targetHaulerCount = Math.min(
+    cfg.economy.maxLevels.hauler,
+    Math.max(0, Math.floor(haulerCount)),
+  );
+  const targetUnderwaterCount = Math.min(
+    cfg.economy.maxLevels.underwater,
+    Math.max(0, Math.floor(underwaterCount)),
+  );
   let miners = drones.filter((d) => d.role === "MINER");
   let haulers = drones.filter((d) => d.role === "HAULER");
   let underwater = drones.filter((d) => d.role === "UNDERWATER");
 
   // Remove excess drones if counts decreased
-  if (miners.length > minerCount) {
-    miners = miners.slice(0, minerCount);
+  if (miners.length > targetMinerCount) {
+    miners = miners.slice(0, targetMinerCount);
   }
-  if (haulers.length > haulerCount) {
-    haulers = haulers.slice(0, haulerCount);
+  if (haulers.length > targetHaulerCount) {
+    haulers = haulers.slice(0, targetHaulerCount);
   }
-  if (underwater.length > underwaterCount) {
-    underwater = underwater.slice(0, underwaterCount);
+  if (underwater.length > targetUnderwaterCount) {
+    underwater = underwater.slice(0, targetUnderwaterCount);
   }
 
   // Find the highest ID currently in use to avoid collisions
@@ -69,7 +81,7 @@ export const syncDroneCount = (
   const startHeight = Math.max(cfg.drones.startHeightBase, (home?.y ?? 0) + 6);
 
   // Add Miners if needed
-  while (miners.length < minerCount) {
+  while (miners.length < targetMinerCount) {
     miners.push({
       id: nextId++,
       x: homeX + ((miners.length % 3) - 1) * 1.5,
@@ -88,7 +100,7 @@ export const syncDroneCount = (
   }
 
   // Add Haulers if needed
-  while (haulers.length < haulerCount) {
+  while (haulers.length < targetHaulerCount) {
     haulers.push({
       id: nextId++,
       x: homeX,
@@ -106,7 +118,7 @@ export const syncDroneCount = (
     });
   }
 
-  while (underwater.length < underwaterCount) {
+  while (underwater.length < targetUnderwaterCount) {
     underwater.push({
       id: nextId++,
       x: homeX + ((underwater.length % 3) - 1) * 1.5,

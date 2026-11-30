@@ -25,6 +25,14 @@
   and avoid underwater edge cases).
 - Starter drones use the same frontier-only mineability rule as the player.
 
+### Underwater drones
+
+- `UNDERWATER` drones are purchased separately and only target submerged
+  frontier blocks.
+- They use the same mining, payload, hauler, docking, and deposit state paths as
+  starter drones.
+- Their cost and soft cap live in `src/config/economy.ts`.
+
 ### Target count / performance target
 
 - The architecture should comfortably support ~50 drones.
@@ -54,11 +62,16 @@ Prestige must not be able to soft-lock a run.
 - World generation must retry (or adjust parameters) until the requirement is
   met, up to a configured retry budget.
 
-## Out of scope (planned future)
+## Planned expansions
 
-- Underwater-capable drones (swim/fly hybrid or dedicated underwater type).
-- Buildings/factories, storage, refining chains, logistics.
+- Outpost inventory/storage with bounded capacity and partial deposits.
+- Factories/refineries with configured material recipes and timed jobs.
 - Multiple materials/ores beyond basic value tiers.
+
+The underwater drone proof of concept is implemented. The remaining expansion
+requirements, interfaces, save rules, balance notes, and task stages are in
+`memory/designs/DESIGN015-gameplay-expansions.md`. Haulers and outposts are
+already implemented; see `GAME002-logistics-and-economy.md`.
 
 ## Mining orders and landing profiles
 

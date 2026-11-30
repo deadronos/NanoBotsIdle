@@ -64,7 +64,7 @@ export const handleCommand = (ctx: EngineContext, cmd: Cmd) => {
         resetKeyIndex(
           index,
           ctx.frontier.keys.filter((key) => {
-            const { x, y, z } = world.coordsFromKey(key);
+            const { x, z } = world.coordsFromKey(key);
             return (
               inMiningZone(zone, x, z) &&
               !world.isStarterFoundation(x, z)

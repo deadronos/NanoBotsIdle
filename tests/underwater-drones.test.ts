@@ -19,6 +19,21 @@ describe("underwater drones", () => {
     expect(drones).toHaveLength(3);
   });
 
+  it("caps synchronized fleets even when imported counts are extreme", () => {
+    const max = cfg.economy.maxLevels;
+    const drones = syncDroneCount(
+      [],
+      max.drone + 1000,
+      max.hauler + 1000,
+      max.underwater + 1000,
+      cfg,
+    );
+
+    expect(drones.filter((drone) => drone.role === "MINER")).toHaveLength(max.drone);
+    expect(drones.filter((drone) => drone.role === "HAULER")).toHaveLength(max.hauler);
+    expect(drones.filter((drone) => drone.role === "UNDERWATER")).toHaveLength(max.underwater);
+  });
+
   it("seeks submerged frontier targets instead of dry targets", () => {
     const underwater: Drone = {
       id: 0,

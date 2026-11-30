@@ -18,6 +18,7 @@ const baseUi: PersistableUi = {
 
 const basePrev: PersistableGameFields = {
   ...baseUi,
+  underwaterDroneCount: 0,
   outposts: [],
 };
 

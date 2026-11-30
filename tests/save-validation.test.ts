@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { getConfig } from "../src/config";
 import type { GameState } from "../src/store";
 import {
   sanitizeGameState,
@@ -181,6 +182,13 @@ describe("Save Validation", () => {
 
       expect(result.underwaterDroneCount).toBe(2);
       expect(validateGameState({ underwaterDroneCount: 2 }).valid).toBe(true);
+    });
+
+    it("clamps imported underwater drones to the configured fleet cap", () => {
+      const max = getConfig().economy.maxLevels.underwater;
+      const result = sanitizeGameState({ underwaterDroneCount: max * 1_000 });
+
+      expect(result.underwaterDroneCount).toBe(max);
     });
 
     it("should preserve valid values", () => {
