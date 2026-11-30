@@ -4,6 +4,7 @@ import type { UiSnapshot } from "../shared/protocol";
 export const UPGRADE_NAMES = {
   drone: "Drone Fleet",
   hauler: "Logistics Hauler",
+  underwater: "Underwater Drone",
   speed: "Mining Drill",
   move: "Thrusters",
   laser: "Laser Power",
@@ -16,7 +17,9 @@ const upgradeTypes = Object.keys(UPGRADE_NAMES) as UpgradeType[];
 type UpgradeLevels = Pick<
   UiSnapshot,
   "droneCount" | "haulerCount" | "miningSpeedLevel" | "moveSpeedLevel" | "laserPowerLevel"
->;
+> & {
+  underwaterDroneCount?: number;
+};
 
 const getUpgradeLevel = (type: UpgradeType, levels: UpgradeLevels) => {
   switch (type) {
@@ -24,6 +27,8 @@ const getUpgradeLevel = (type: UpgradeType, levels: UpgradeLevels) => {
       return levels.droneCount;
     case "hauler":
       return levels.haulerCount;
+    case "underwater":
+      return levels.underwaterDroneCount ?? 0;
     case "speed":
       return levels.miningSpeedLevel;
     case "move":
@@ -49,6 +54,10 @@ export const getUpgradeCost = (type: UpgradeType, levels: UpgradeLevels, cfg: Co
       return Math.floor(baseCosts.drone * Math.pow(1.5, levels.droneCount - 3));
     case "hauler":
       return Math.floor(baseCosts.hauler * Math.pow(1.5, levels.haulerCount));
+    case "underwater":
+      return Math.floor(
+        baseCosts.underwater * Math.pow(1.5, levels.underwaterDroneCount ?? 0),
+      );
     case "speed":
       return Math.floor(baseCosts.speed * Math.pow(1.3, levels.miningSpeedLevel - 1));
     case "move":
@@ -62,6 +71,7 @@ export const computeNextUpgradeCosts = (levels: UpgradeLevels, cfg: Config) => {
   return {
     drone: getUpgradeCost("drone", levels, cfg),
     hauler: getUpgradeCost("hauler", levels, cfg),
+    underwater: getUpgradeCost("underwater", levels, cfg),
     speed: getUpgradeCost("speed", levels, cfg),
     move: getUpgradeCost("move", levels, cfg),
     laser: getUpgradeCost("laser", levels, cfg),
@@ -96,6 +106,9 @@ export const tryBuyUpgrade = (type: UpgradeType, snapshot: UiSnapshot, cfg: Conf
       return true;
     case "hauler":
       snapshot.haulerCount += 1;
+      return true;
+    case "underwater":
+      snapshot.underwaterDroneCount = (snapshot.underwaterDroneCount ?? 0) + 1;
       return true;
     case "speed":
       snapshot.miningSpeedLevel += 1;
