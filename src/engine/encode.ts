@@ -41,7 +41,7 @@ export const encodeDrones = (drones: Drone[]) => {
     if (drone.state === "FETCHING") stateValue = DRONE_STATE_ID.FETCHING;
     entityStates[i] = stateValue;
 
-    entityRoles[i] = drone.role === "HAULER" ? 1 : 0;
+    entityRoles[i] = drone.role === "HAULER" ? 1 : drone.role === "UNDERWATER" ? 2 : 0;
     entityCargo[i] = Math.min(1, drone.payload / Math.max(1, drone.maxPayload));
     const route =
       drone.state === "RETURNING" || drone.state === "QUEUING" || drone.state === "DEPOSITING" ?

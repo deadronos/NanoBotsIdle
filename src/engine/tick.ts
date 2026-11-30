@@ -52,6 +52,7 @@ export const tickEngine = (
     ctx.drones,
     ctx.uiSnapshot.droneCount,
     ctx.uiSnapshot.haulerCount,
+    ctx.uiSnapshot.underwaterDroneCount ?? 0,
     ctx.cfg,
     ctx.world?.getOutposts()[0],
   );
@@ -96,7 +97,6 @@ export const tickEngine = (
                 ctx.zoneFrontier &&
                 ctx.uiSnapshot.miningZone &&
                 inMiningZone(ctx.uiSnapshot.miningZone, pos.x, pos.z) &&
-                pos.y >= Math.floor(ctx.cfg.terrain.waterLevel) &&
                 !w.isStarterFoundation(pos.x, pos.z)
               ) {
                 addKey(ctx.zoneFrontier, key);
@@ -137,7 +137,7 @@ export const tickEngine = (
     let assigned = 0;
     for (const drone of ctx.drones) {
       if (
-        drone.role === "MINER" &&
+        drone.role !== "HAULER" &&
         typeof drone.targetKey === "number" &&
         ctx.zoneFrontier.index.has(drone.targetKey)
       )
