@@ -144,6 +144,7 @@ export const createSimBridge = (options: SimBridgeOptions = {}): SimBridge => {
         landingProfile: state.landingProfile,
         droneCount: state.droneCount,
         haulerCount: state.haulerCount,
+        underwaterDroneCount: state.underwaterDroneCount,
         miningSpeedLevel: state.miningSpeedLevel,
         moveSpeedLevel: state.moveSpeedLevel,
         laserPowerLevel: state.laserPowerLevel,

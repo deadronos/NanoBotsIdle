@@ -12,6 +12,7 @@ export type PersistableGameFields = Pick<
   | "landingProfile"
   | "droneCount"
   | "haulerCount"
+  | "underwaterDroneCount"
   | "miningSpeedLevel"
   | "moveSpeedLevel"
   | "laserPowerLevel"
@@ -29,6 +30,7 @@ export type PersistableUi = Pick<
   | "landingProfile"
   | "droneCount"
   | "haulerCount"
+  | "underwaterDroneCount"
   | "miningSpeedLevel"
   | "moveSpeedLevel"
   | "laserPowerLevel"
@@ -74,6 +76,9 @@ export const buildPersistedPatch = (
   if (prev.landingProfile !== ui.landingProfile) patch.landingProfile = ui.landingProfile;
   if (prev.droneCount !== ui.droneCount) patch.droneCount = ui.droneCount;
   if (prev.haulerCount !== ui.haulerCount) patch.haulerCount = ui.haulerCount;
+  if (prev.underwaterDroneCount !== ui.underwaterDroneCount) {
+    patch.underwaterDroneCount = ui.underwaterDroneCount;
+  }
   if (prev.miningSpeedLevel !== ui.miningSpeedLevel) patch.miningSpeedLevel = ui.miningSpeedLevel;
   if (prev.moveSpeedLevel !== ui.moveSpeedLevel) patch.moveSpeedLevel = ui.moveSpeedLevel;
   if (prev.laserPowerLevel !== ui.laserPowerLevel) patch.laserPowerLevel = ui.laserPowerLevel;

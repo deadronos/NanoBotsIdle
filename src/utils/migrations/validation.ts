@@ -62,6 +62,7 @@ const KNOWN_GAME_STATE_FIELDS = new Set<string>([
   "prestigeLevel",
   "droneCount",
   "haulerCount",
+  "underwaterDroneCount",
   "miningSpeedLevel",
   "moveSpeedLevel",
   "laserPowerLevel",
@@ -85,6 +86,7 @@ export function validateGameState(data: Partial<GameState>): ValidationResult {
     "credits",
     "prestigeLevel",
     "droneCount",
+    "underwaterDroneCount",
     "miningSpeedLevel",
     "moveSpeedLevel",
     "laserPowerLevel",
@@ -150,6 +152,7 @@ export function sanitizeGameState(data: Partial<GameState>): Partial<GameState> 
         data.landingProfile
       : undefined,
     droneCount: Math.max(1, data.droneCount ?? 3),
+    underwaterDroneCount: Math.max(0, data.underwaterDroneCount ?? 0),
     miningSpeedLevel: Math.max(1, data.miningSpeedLevel ?? 1),
     moveSpeedLevel: Math.max(1, data.moveSpeedLevel ?? 1),
     laserPowerLevel: Math.max(1, data.laserPowerLevel ?? 1),
